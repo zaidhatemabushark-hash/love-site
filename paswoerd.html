@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>دخول خاص ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  direction: rtl;
+
+  background:
+    linear-gradient(
+      rgba(255, 182, 193, 0.55),
+      rgba(255, 105, 180, 0.55)
+    ),
+    url("https://mediaaws.almasryalyoum.com/news/large/2024/09/29/2497691_0.jpg");
+
+  background-size: cover;
+  background-position: center;
+}
+
+/* الحاوية */
+.glow {
+  position: relative;
+  padding: 25px;
+  border-radius: 35px;
+  background: linear-gradient(135deg, #ff5c8a, #ff9ebc, #ffd1dc);
+  opacity: 0;
+  transform: translateY(40px) scale(0.85);
+  animation: riseIn 1.5s ease-out forwards;
+}
+
+.glow::before {
+  content: "";
+  position: absolute;
+  inset: -25px;
+  border-radius: 45px;
+  background: linear-gradient(45deg, #ff3d6a, #ff85a1, #ffbfd2);
+  filter: blur(30px);
+  z-index: -1;
+}
+
+.glow::after {
+  content: "";
+  position: absolute;
+  inset: -50px;
+  border-radius: 60px;
+  background: linear-gradient(135deg, #ff1e56, #ff6f91, #ffb3c6);
+  filter: blur(60px);
+  z-index: -2;
+}
+
+@keyframes riseIn {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.85);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* الكارد */
+.card {
+  background: rgba(255,255,255,0.96);
+  border-radius: 30px;
+  padding: 40px 30px;
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+.card h1 {
+  color: #ff1e56;
+  margin-bottom: 10px;
+}
+
+.hint {
+  color: #888;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* الإدخال */
+input {
+  width: 80%;
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 25px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+/* الزر */
+button {
+  margin-top: 20px;
+  background: linear-gradient(135deg, #ff1e56, #ff85a1);
+  border: none;
+  color: white;
+  padding: 14px 35px;
+  font-size: 17px;
+  border-radius: 40px;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(255,30,86,0.5);
+}
+
+.error {
+  margin-top: 15px;
+  color: #ff1e56;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow">
+  <div class="card">
+    <h1>❤️إلى ✍️ رنووش ❤️</h1>
+
+    <p class="hint">
+      تلميح 😉<br>
+      تاريخ اعترافنا
+    </p>
+
+    <input type="password" id="password" placeholder="DDMMYYYY">
+
+    <br>
+    <button onclick="checkPassword()">دخول</button>
+
+    <div class="error" id="error"></div>
+  </div>
+</div>
+
+<script>
+/* ✏️ عدّل هون */
+const correctPassword = "31102025"; // تاريخ اعترافكم بدون فواصل
+const nextPage = "page3.html"; // الصفحة اللي بعدها
+
+function checkPassword() {
+  const input = document.getElementById("password").value;
+
+  if (input === correctPassword) {
+    window.location.href = nextPage;
+  } else {
+    document.getElementById("error").innerText =
+      "غلط 😅 فكّري بتاريخ اعترافنا منيح";
+  }
+}
+</script>
+
+</body>
+</html>
